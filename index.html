@@ -2,6 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      ;(function () {
+        try {
+          var loc = localStorage.getItem('locale')
+          if (loc === 'ar') {
+            document.documentElement.lang = 'ar'
+            document.documentElement.dir = 'rtl'
+          } else {
+            document.documentElement.lang = 'en'
+            document.documentElement.dir = 'ltr'
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <script>
+      ;(function () {
+        try {
+          var t = localStorage.getItem('theme')
+          var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var dark = false
+          if (t === 'dark') dark = true
+          else if (t === 'light') dark = false
+          else dark = sysDark
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {}
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>modern-schadcn-stack</title>

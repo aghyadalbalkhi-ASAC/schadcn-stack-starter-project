@@ -1,14 +1,39 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import 'react-big-calendar/lib/css/react-big-calendar.css';
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
+@import '@fontsource/tajawal/400.css';
+@import '@fontsource/tajawal/500.css';
+@import '@fontsource/tajawal/700.css';
+@import '@fontsource-variable/geist-mono/index.css';
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * TODO(Marn / Axiforma): English UI should use Axiforma per brand manual. Axiforma is
+ * commercial — it is NOT bundled here. When you have licensed files, add either:
+ *   - @font-face rules below pointing to /public/fonts/Axiforma-*.woff2 (or similar), or
+ *   - a private package that exposes CSS @import, then import it above.
+ * Until then, "Axiforma" in --font-sans resolves to nothing and Plus Jakarta Sans Variable
+ * remains the effective Latin face (unchanged runtime behavior).
+ *
+ * Example (uncomment and fix paths after you add files):
+ *   @font-face {
+ *     font-family: 'Axiforma';
+ *     font-style: normal;
+ *     font-weight: 400;
+ *     font-display: swap;
+ *     src: url('/fonts/Axiforma-Regular.woff2') format('woff2');
+ *   }
+ *   @font-face { font-family: 'Axiforma'; font-weight: 600; src: url('/fonts/Axiforma-SemiBold.woff2') format('woff2'); font-display: swap; }
+ */
 
-@theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --radius-md: 0.5rem;
-}
+/* Class on <html>: match .dark and descendants (see Tailwind v4 dark mode docs) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -----------------------------------------------------------------------------
+   Marn brand — typography: English Axiforma (when loaded), Arabic Tajawal.
+   Latin fallback: Plus Jakarta Sans Variable until Axiforma assets are wired in.
+   ----------------------------------------------------------------------------- */
 
 @layer base {
   *,
@@ -17,127 +42,465 @@
     border-color: var(--border);
   }
 
+  html {
+    @apply font-sans antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  /* Arabic (manual): Tajawal leads */
+  html[lang|='ar'],
+  [lang|='ar'] {
+    font-family: var(--font-ar);
+  }
+
+  /* Explicit Latin passages inside Arabic content */
+  [lang|='en'] {
+    font-family: var(--font-sans);
+  }
+
   body {
     margin: 0;
     min-height: 100dvh;
-    @apply antialiased font-sans bg-background text-foreground;
+    line-height: 1.6;
+    @apply bg-background text-foreground;
   }
-  * {
-    @apply border-border outline-ring/50;
-  }
-  html {
-    @apply font-sans;
-  }
-}
 
-@theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  * {
+    @apply outline-ring/50;
+  }
+
+  :where(
+    input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not(
+        [type='radio']
+      ),
+    textarea
+  ) {
+    @apply border-0 bg-transparent shadow-none transition-[color,box-shadow];
+  }
+
+  :where(
+    input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not(
+        [type='radio']
+      ),
+    textarea,
+    select
+  ):focus-visible {
+    @apply outline-none;
+  }
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Brand primitives — core (unchanged) */
+  --ocean-boat-blue: #1178bd;
+  --black-coral: #5c646a;
+  --paradise-pink: #ee3d65;
+  --primary-deep: #005f98;
+  --primary-container: #1178bd;
+
+  /* Marn brand manual — supporting palette (primitives for surfaces / charts / accents) */
+  --marn-support-sky-light: #9ac7e5;
+  --marn-support-green: #2bcb80;
+  --marn-support-teal: #30d9c2;
+  --marn-support-purple: #8968b5;
+  --marn-support-lavender: #d6d3e4;
+  --marn-support-orange: #f06630;
+
+  /* Surfaces: derived from brand sky + lavender (replaces generic blue-gray mixes) */
+  --surface: color-mix(in oklab, var(--marn-support-sky-light) 16%, #ffffff);
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: color-mix(in oklab, var(--marn-support-sky-light) 28%, #ffffff);
+  --surface-container-high: color-mix(in oklab, var(--marn-support-lavender) 45%, #ffffff);
+  --surface-container-highest: color-mix(in oklab, var(--marn-support-lavender) 62%, #f8f9fb);
+  --on-surface: #151d22;
+  --outline-variant: var(--marn-support-lavender);
+
+  /* Status / emphasis chips — mapped from manual (replaces #008273 teal + #db2d58 magenta approximations) */
+  --tertiary-container: var(--marn-support-green);
+  --on-tertiary-container: #062a1c;
+  --secondary-container: var(--paradise-pink);
+  --on-secondary-container: #ffffff;
+  --error: #ba1a1a;
+
+  /* Semantic → app */
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: color-mix(in oklab, var(--surface-container-lowest) 80%, transparent);
+  --popover-foreground: var(--on-surface);
+  --primary: var(--primary-container);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-container-highest);
+  --secondary-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--black-coral);
+  --accent: var(--paradise-pink);
+  --accent-foreground: #ffffff;
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
+  --border: transparent;
+  --input: var(--surface-container-low);
+  --ring: var(--primary-container);
+
+  --chart-1: var(--primary-container);
+  --chart-2: var(--paradise-pink);
+  --chart-3: var(--marn-support-teal);
+  --chart-4: var(--marn-support-purple);
+  --chart-5: var(--marn-support-orange);
+
+  --sidebar: var(--surface-container-lowest);
+  --sidebar-foreground: var(--on-surface);
+  --sidebar-primary: var(--ocean-boat-blue);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-container-high);
+  --sidebar-accent-foreground: var(--on-surface);
+  --sidebar-border: transparent;
+  --sidebar-ring: var(--primary-container);
+
+  /* English / Latin: Axiforma first when @font-face is added; else Plus Jakarta is used */
+  --font-sans:
+    'Axiforma', 'Plus Jakarta Sans Variable', 'Tajawal', ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-ar: 'Tajawal', 'Axiforma', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+
+  /* --radius: base; --radius-pill: full pills; sm–xl scale in @theme inline (Tailwind rounded-*) */
+  --radius: 0.75rem;
+  --radius-pill: 9999px;
+
+  --shadow-ambient: 0 8px 40px -12px color-mix(in oklab, var(--on-surface) 4%, transparent);
+  --shadow-2xs: 0 1px 2px color-mix(in oklab, var(--on-surface) 4%, transparent);
+  --shadow-xs: var(--shadow-2xs);
+  --shadow-sm: var(--shadow-ambient);
+  --shadow: var(--shadow-ambient);
+  --shadow-md: var(--shadow-ambient);
+  --shadow-lg: var(--shadow-ambient);
+  --shadow-xl: var(--shadow-ambient);
+  --shadow-2xl: var(--shadow-ambient);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --surface: oklch(0.19 0.02 240);
+  --surface-container-lowest: oklch(0.22 0.02 240);
+  --surface-container-low: oklch(0.21 0.025 242);
+  --surface-container-high: oklch(0.28 0.02 242);
+  --surface-container-highest: oklch(0.32 0.02 242);
+  --on-surface: oklch(0.93 0.02 240);
+  --black-coral: oklch(0.72 0.02 240);
+  --ocean-boat-blue: #1178bd;
+  --primary-deep: #0e6ca8;
+  --primary-container: #1178bd;
+  --paradise-pink: oklch(0.62 0.2 12);
+  /* Supporting colors: manual lavender + status hues (dark-tuned) */
+  --outline-variant: oklch(0.48 0.04 285);
+  --tertiary-container: oklch(0.68 0.12 160);
+  --on-tertiary-container: oklch(0.12 0.04 160);
+  --secondary-container: oklch(0.62 0.2 12);
+  --on-secondary-container: oklch(0.98 0 0);
+  --error: oklch(0.58 0.2 25);
+
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: oklch(0.22 0.02 240 / 92%);
+  --popover-foreground: var(--on-surface);
+  --primary: var(--primary-container);
+  --primary-foreground: oklch(0.12 0.02 250);
+  --secondary: var(--surface-container-highest);
+  --secondary-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--black-coral);
+  --accent: var(--paradise-pink);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: var(--error);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: transparent;
+  --input: var(--surface-container-low);
+  --ring: var(--primary-container);
+
+  --sidebar: var(--surface-container-lowest);
+  --sidebar-foreground: var(--on-surface);
+  --sidebar-primary: var(--ocean-boat-blue);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: var(--surface-container-high);
+  --sidebar-accent-foreground: var(--on-surface);
+  --sidebar-border: transparent;
+  --sidebar-ring: var(--primary-container);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary-deep: var(--primary-deep);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-marn-support-sky-light: var(--marn-support-sky-light);
+  --color-marn-support-green: var(--marn-support-green);
+  --color-marn-support-teal: var(--marn-support-teal);
+  --color-marn-support-purple: var(--marn-support-purple);
+  --color-marn-support-lavender: var(--marn-support-lavender);
+  --color-marn-support-orange: var(--marn-support-orange);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-sans);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-ambient: var(--shadow-ambient);
+}
+
+@utility text-display-lg {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+@utility shadow-ambient {
+  box-shadow: var(--shadow-ambient);
+}
+
+@layer components {
+  /* Admin rail: white / lowest surface (light #fff; dark follows token) */
+  #admin-sidebar {
+    background-color: var(--surface-container-lowest) !important;
+  }
+
+  .dark #admin-sidebar {
+    background-color: var(--surface-container-lowest) !important;
+  }
+
+  #admin-sidebar nav {
+    background-color: transparent !important;
+  }
+
+  /* react-big-calendar — align with Digital Architect tokens */
+  .jobs-calendar-host .jobs-calendar-scroll-area {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jobs-calendar-host .jobs-calendar-scroll-area .rbc-calendar {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .jobs-calendar-host .rbc-calendar {
+    font-family: var(--font-sans);
+    color: var(--foreground);
+  }
+
+  .jobs-calendar-host .rbc-toolbar {
+    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .jobs-calendar-host .rbc-toolbar button {
+    border-radius: var(--radius-md);
+    border: 1px solid color-mix(in oklab, var(--outline-variant) 22%, transparent);
+    background: transparent;
+    color: var(--foreground);
+    padding: 0.35rem 0.75rem;
+    font: inherit;
+    font-weight: 500;
+    box-shadow: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .jobs-calendar-host .rbc-toolbar button:hover,
+  .jobs-calendar-host .rbc-toolbar button:focus-visible {
+    background: color-mix(in oklab, var(--surface-container-high) 70%, transparent);
+    border-color: color-mix(in oklab, var(--outline-variant) 40%, transparent);
+    color: var(--foreground);
+    box-shadow: none;
+  }
+
+  .jobs-calendar-host .rbc-toolbar button:active,
+  .jobs-calendar-host .rbc-toolbar button.rbc-active {
+    background: color-mix(in oklab, var(--surface-container-high) 90%, transparent);
+    box-shadow: none;
+  }
+
+  .jobs-calendar-host .rbc-toolbar-label {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+
+  .jobs-calendar-host .rbc-header {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    border-bottom: 1px solid color-mix(in oklab, var(--outline-variant) 28%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-header + .rbc-header {
+    border-left-color: color-mix(in oklab, var(--outline-variant) 28%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-today {
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-off-range {
+    color: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-off-range-bg {
+    background: color-mix(in oklab, var(--surface-container-low) 55%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-day-bg + .rbc-day-bg {
+    border-left-color: color-mix(in oklab, var(--outline-variant) 22%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-month-view,
+  .jobs-calendar-host .rbc-time-view {
+    border-radius: var(--radius-md);
+    border: 1px solid color-mix(in oklab, var(--outline-variant) 22%, transparent);
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  .jobs-calendar-host .rbc-month-row + .rbc-month-row {
+    border-top-color: color-mix(in oklab, var(--outline-variant) 22%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-day-bg {
+    border-color: color-mix(in oklab, var(--outline-variant) 18%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-time-content {
+    border-top-color: color-mix(in oklab, var(--outline-variant) 22%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-time-header-content {
+    border-left-color: color-mix(in oklab, var(--outline-variant) 22%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-time-slot {
+    border-top-color: color-mix(in oklab, var(--outline-variant) 14%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-label {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  .jobs-calendar-host .rbc-agenda-view {
+    border: none;
+  }
+
+  .jobs-calendar-host .rbc-agenda-view table {
+    border: 1px solid color-mix(in oklab, var(--outline-variant) 22%, transparent);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .jobs-calendar-host .rbc-agenda-view tbody > tr > td {
+    border-color: color-mix(in oklab, var(--outline-variant) 18%, transparent);
+  }
+
+  .jobs-calendar-host .rbc-agenda-date-cell,
+  .jobs-calendar-host .rbc-agenda-time-cell {
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+  }
+
+  .jobs-calendar-host .rbc-agenda-event-cell {
+    font-size: 0.875rem;
+  }
+
+  .jobs-calendar-host .rbc-show-more {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  .jobs-calendar-host .rbc-event.jobs-calendar-event {
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 2px 6px;
+    box-shadow: none;
+  }
+
+  .jobs-calendar-host .rbc-event.rbc-selected {
+    outline: 2px solid color-mix(in oklab, var(--primary) 55%, transparent);
+    outline-offset: 1px;
+  }
+
+  .jobs-calendar-host .rbc-event:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-offset: 1px;
+  }
+
+  .jobs-calendar-host .rbc-current-time-indicator {
+    background-color: var(--primary);
+  }
 }
